@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Llamadas de atencion📞</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+margin:0;
+padding:0;
+background:linear-gradient(135deg,#4f46e5,#06b6d4);
+min-height:100vh;
+color:#222;
+}
+
+header{
+text-align:center;
+padding:40px 20px;
+color:white;
+}
+
+header h1{
+margin:0;
+font-size:40px;
+}
+
+header p{
+margin-top:10px;
+opacity:.9
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,0,0,.2);
+width:260px;
+transition:transform .2s, box-shadow .2s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.card h2{
+margin-top:0;
+font-size:26px;
+}
+
+.votes{
+font-size:42px;
+font-weight:bold;
+margin:15px 0;
+color:#4f46e5;
+}
+
+textarea{
+width:100%;
+height:80px;
+border-radius:10px;
+border:1px solid #ddd;
+padding:10px;
+resize:none;
+font-family:inherit;
+margin-bottom:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#4f46e5;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:background .2s, transform .1s;
+}
+
+button:hover{
+background:#4338ca;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+.login{
+margin:40px auto;
+text-align:center;
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+width:320px;
+}
+
+.login h3{
+margin-top:0;
+}
+
+input{
+padding:10px;
+width:100%;
+border-radius:10px;
+border:1px solid #ccc;
+margin-bottom:10px;
+}
+
+#adminPanel{
+display:none;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+width:520px;
+max-width:90%;
+}
+
+.adminTitle{
+text-align:center;
+font-size:24px;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.msg{
+background:#f3f4f6;
+padding:10px;
+border-radius:10px;
+margin-top:8px;
+font-size:14px;
+}
+
+.sectionTitle{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+color:#4f46e5;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Llamadas de atencion📞</h1>
+<p>Debes escribir un motivo para poder votar</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Stefan</h2>
+<div class="votes" id="stefanVotes">0</div>
+<textarea id="stefanMsg" placeholder="Escribe el motivo de tu voto..."></textarea>
+<button onclick="vote('stefan')">Votar</button>
+</div>
+
+<div class="card">
+<h2>Enrique</h2>
+<div class="votes" id="enriqueVotes">0</div>
+<textarea id="enriqueMsg" placeholder="Escribe el motivo de tu voto..."></textarea>
+<button onclick="vote('enrique')">Votar</button>
+</div>
+
+</div>
+
+<div class="login">
+<h3>Panel privado</h3>
+<input type="password" id="adminPass" placeholder="Contraseña" />
+<button onclick="loginAdmin()">Entrar</button>
+</div>
+
+<div id="adminPanel">
+<div class="adminTitle">Motivos de los votos (solo administrador)</div>
+
+<div class="sectionTitle">Stefan</div>
+<div id="stefanMessages"></div>
+
+<div class="sectionTitle">Enrique</div>
+<div id="enriqueMessages"></div>
+
+</div>
+
+<script>
+
+let votes={
+ stefan:0,
+ enrique:0
+}
+
+let reasons={
+ stefan:[],
+ enrique:[]
+}
+
+function vote(person){
+
+ const msgBox=document.getElementById(person+"Msg")
+ const message=msgBox.value.trim()
+
+ if(message===""){
+  alert("Debes escribir un motivo para poder votar")
+  return
+ }
+
+ votes[person]++
+ document.getElementById(person+"Votes").textContent=votes[person]
+
+ reasons[person].push(message)
+
+ updateAdminPanel()
+
+ msgBox.value=""
+}
+
+function updateAdminPanel(){
+
+ const stefanContainer=document.getElementById("stefanMessages")
+ const enriqueContainer=document.getElementById("enriqueMessages")
+
+ stefanContainer.innerHTML=""
+ enriqueContainer.innerHTML=""
+
+ reasons.stefan.forEach(msg=>{
+  const div=document.createElement("div")
+  div.className="msg"
+  div.textContent=msg
+  stefanContainer.appendChild(div)
+ })
+
+ reasons.enrique.forEach(msg=>{
+  const div=document.createElement("div")
+  div.className="msg"
+  div.textContent=msg
+  enriqueContainer.appendChild(div)
+ })
+}
+
+function loginAdmin(){
+ const pass=document.getElementById("adminPass").value
+
+ if(pass==="admin123"){
+  document.getElementById("adminPanel").style.display="block"
+ }else{
+  alert("Contraseña incorrecta")
+ }
+}
+
+</script>
+
+</body>
+</html>
